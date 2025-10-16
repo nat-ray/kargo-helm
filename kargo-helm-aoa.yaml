@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kargo-helm-aoa
+spec:
+  project: kargo-helm
+  syncPolicy:
+    automated: {}
+  source:
+    repoURL: https://github.com/nat-ray/kargo-helm.git
+    path: argocd
+    directory:
+      recurse: true
+  destination:
+    name: in-cluster
+    namespace: argocd
